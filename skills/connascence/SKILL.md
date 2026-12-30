@@ -1,6 +1,6 @@
 ---
 name: connascence
-description: "Use when you design, write, refactor or review code and must judge coupling between components — function signatures, shared constants, related fields, call-order rules, protocols, or state shared across classes or modules. Gives the connascence taxonomy (name, type, meaning, position, algorithm, execution, timing, values, identity), how to rank severity by strength, locality and degree, and how to convert strong forms into weaker ones. Triggers: coupling, connascence, refactor, code review, API design, magic values, positional arguments, related state."
+description: "Use when you design, write, refactor or review code, or write documentation or code comments, and must judge coupling between components — function signatures, shared constants, related fields, call-order rules, protocols, state shared across classes or modules, or documentation that repeats details defined elsewhere. Gives the connascence taxonomy (name, type, meaning, position, algorithm, execution, timing, values, identity), how to rank severity by strength, locality and degree, and how to convert strong forms into weaker ones. Triggers: coupling, connascence, refactor, code review, API design, magic values, positional arguments, related state, documentation, code comments, stale comments."
 ---
 
 # Connascence
@@ -68,3 +68,18 @@ Dynamic forms do not show in the source. When you cannot remove one, make it exp
 - **Timing** — document the threading or timing contract, and protect it with a lock or a single owner.
 - **Values** — put the related values in one type that keeps them consistent.
 - **Identity** — document when callers must share one instance, and prefer immutable values where equality is enough.
+
+### When you write documentation or comments
+
+Documentation is also a component. Each statement in it is connascent with the facts that it states. No compiler or test checks documentation. So this connascence is as hard to find as a dynamic form: someone finds it only when they read the text and see that it is wrong.
+
+Make each statement connascent only with the element that it documents. To test a statement, ask: "What else must change for this statement to become false?" If the answer is outside the documented element, make the statement general, move it next to the code that it depends on, or remove it.
+
+- **Refer to a dependency by its role, not by its current implementation.** Write "the object store", not "the local S3 store". Name the implementation only in its own code, or in the code that selects it. If 30 comments name the implementation, all 30 become wrong when you replace it.
+- **Do not name callers or consumers.** Describe the contract of the element ("Use this when…"), not who uses it. A lower layer that names its consumers is coupled upward, and that coupling goes stale when the callers change.
+- **Do not copy values.** Refer to the constant or the setting that holds the value, not to the value itself. Or describe the constraint, for example "fewer retries than the server permits", not "three retries".
+- **Do not describe the algorithm in a contract.** The documentation of a class or method states what the element does and what a caller must know. Put notes about the implementation inside the implementation, next to the code that they describe.
+- **Refer to code with references that tools check.** A documentation link, such as `{@link #name}` in Javadoc, is connascence of name that refactoring tools update. A name in plain text is connascence that no tool checks.
+- **Describe the code as it is, not the change that made it.** Do not write "now uses", "previously", "was changed to" or "fixed the bug where". The change is not visible after the merge. The commit message describes the change.
+
+Specific detail is acceptable when it is local. A comment inside a method can describe the exact code of that method, because a change to that code is in the same place. A comment that explains why the code is as it is, for example a behaviour of an external system or a historical decision, is valuable. Keep it next to the code that it explains.
