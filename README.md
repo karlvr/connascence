@@ -6,7 +6,8 @@ Two components are *connascent* when a change to one of them makes a change to t
 
 - the nine forms of connascence, from the weakest to the strongest,
 - a method to rank the severity of each form by its strength, locality and degree,
-- instructions for how to apply the taxonomy when the agent writes, refactors or reviews code.
+- instructions for how to apply the taxonomy when the agent writes, refactors or reviews code,
+- instructions for documentation and code comments, so that they do not repeat details that change in other places.
 
 The skill works with Claude Code, Codex and other agents that support [Agent Skills](https://agentskills.io).
 
@@ -49,7 +50,7 @@ cp -R connascence/skills/connascence ~/.claude/skills/
 An agent loads a skill when the description of the skill matches the task. Coding tasks are very general, so the match can be inconsistent. To make the agent use the skill reliably, add this line to your global instructions file:
 
 ```
-Always consider connascence when working on code. Load the `connascence` skill when you design, refactor or review code.
+Always consider connascence when working on code and documentation. Load the `connascence` skill when you design, refactor or review code, or write documentation or code comments.
 ```
 
 | Agent | Global instructions file |
