@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "connascence",
+  "description": "Judge and reduce the coupling between code components with the connascence taxonomy.",
+  "author": {
+    "name": "Karl von Randow"
+  },
+  "homepage": "https://github.com/karlvr/connascence",
+  "repository": "https://github.com/karlvr/connascence",
+  "license": "MIT",
+  "keywords": ["connascence", "coupling", "refactoring", "code-review", "software-design"]
+}
